@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Udara's Portfolio</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 40px;
+            transition: 0.5s;
+            background: #121212;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .card {
+            background: #1f1f2e;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        .profile {
+            width: 150px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        input, textarea {
+            padding: 8px;
+            width: 80%;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #00bcd4;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #0097a7;
+        }
+
+        .light-mode {
+            background: white;
+            color: black;
+        }
+
+        .light-mode .card {
+            background: #f2f2f2;
+        }
+
+        /* Projects Section */
+        .project {
+            margin: 15px 0;
+        }
+
+        .project button {
+            background: #4caf50;
+        }
+
+        .project button:hover {
+            background: #388e3c;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="card">
+    <img src="profile.jpg" class="profile">
+    <h1>Hi, I'm Udara 👋</h1>
+    <p>Future Software Engineer from Sri Lanka 🇱🇰</p>
+</div>
+
+<div class="card">
+    <h2>About Me</h2>
+    <p>Hi! I’m Udara Lochana — a YouTuber, App Builder, and Content Creator.
+I share tech projects, app tutorials, and creative content to inspire and educate.
+
+Join me on this journey and let’s create and explore together!</p>
+</div>
+
+<div class="card">
+    <h2>My Skills</h2>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Current Time</h2>
+    <p id="time"></p>
+</div>
+
+<div class="card">
+    <button onclick="toggleMode()">Dark / Light Mode</button>
+</div>
+
+<div class="card">
+    <h2>Contact Me</h2>
+    <form id="contactForm" onsubmit="submitForm(event)">
+        <input type="text" id="name" placeholder="Your Name" required><br>
+        <input type="email" id="email" placeholder="Your Email" required><br>
+        <textarea id="message" placeholder="Your Message" required></textarea><br>
+        <button type="submit">Send Message</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Follow Me</h2>
+    <a href="https://www.instagram.com/" target="_blank"><button>Instagram</button></a>
+    <a href="https://youtube.com/@udaralochana-u9p?si=P-BzJLht_tVYZdpx" target="_blank"><button>YouTube</button></a>
+    <a href="https://www.linkedin.com/" target="_blank"><button>LinkedIn</button></a>
+</div>
+
+<div class="card">
+    <h2>My Projects</h2>
+
+    <div class="project">
+        <h3>Expense Tracker App</h3>
+        <p>A simple app to track daily expenses using HTML, CSS & JS.</p>
+        <a href="#" target="_blank"><button>View Project</button></a>
+    </div>
+
+    <div class="project">
+        <h3>Calculator</h3>
+        <p>Basic calculator with addition, subtraction, multiplication & division.</p>
+        <a href="#" target="_blank"><button>View Project</button></a>
+    </div>
+
+    <div class="project">
+        <h3>Todo List</h3>
+        <p>Simple web-based todo list to manage daily tasks.</p>
+        <a href="#" target="_blank"><button>View Project</button></a>
+    </div>
+</div>
+
+<script>
+    // Dark / Light Mode
+    function toggleMode() {
+        document.body.classList.toggle("light-mode");
+    }
+
+    // Live Clock
+    function showTime() {
+        var time = new Date();
+        document.getElementById("time").innerHTML = time;
+    }
+    setInterval(showTime, 1000);
+
+    // Contact Form
+    function submitForm(event) {
+        event.preventDefault();
+        var name = document.getElementById("name").value;
+        var email = document.getElementById("email").value;
+        var message = document.getElementById("message").value;
+        alert("Thank you " + name + "! Your message has been sent.\n\nEmail: " + email + "\nMessage: " + message);
+        document.getElementById("contactForm").reset();
+    }
+
+    // Background Animation
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray = [];
+
+    class Particle {
+        constructor(){
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 3 + 1;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
+        }
+        update(){
+            this.x += this.speedX;
+            this.y += this.speedY;
+
+            if(this.x > canvas.width) this.x = 0;
+            if(this.x < 0) this.x = canvas.width;
+            if(this.y > canvas.height) this.y = 0;
+            if(this.y < 0) this.y = canvas.height;
+        }
+        draw(){
+            ctx.fillStyle = 'rgba(0,188,212,0.7)';
+            ctx.beginPath();
+            ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+            ctx.fill();
+        }
+    }
+
+    function init(){
+        particlesArray = [];
+        for(let i=0; i<100; i++){
+            particlesArray.push(new Particle());
+        }
+    }
+
+    function animate(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        particlesArray.forEach(p => {
+            p.update();
+            p.draw();
+        });
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        init();
+    });
+
+    init();
+    animate();
+
+</script>
+
+</body>
+</html>
